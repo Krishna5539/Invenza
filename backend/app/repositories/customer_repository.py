@@ -1,5 +1,7 @@
 """Data-access layer for customers (repository pattern)."""
 
+from __future__ import annotations
+
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
