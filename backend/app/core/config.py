@@ -5,10 +5,10 @@ environment (see ``.env.example``).
 """
 
 from functools import lru_cache
-from typing import Annotated, List
+from typing import List
 
 from pydantic import field_validator
-from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -28,13 +28,11 @@ class Settings(BaseSettings):
     )
 
     # --- CORS ------------------------------------------------------------
-    # Comma-separated list of allowed origins for the frontend.
-    # NoDecode prevents pydantic-settings from JSON-parsing the env value so
-    # the validator below can split a plain comma-separated string.
-    BACKEND_CORS_ORIGINS: Annotated[List[str], NoDecode] = [
-        "http://localhost:5173",
-        "http://localhost:3000",
-    ]
+    # Comma-separated string of allowed frontend origins, e.g.
+    # "http://localhost:5173,https://my-app.vercel.app" — or "*" for all.
+    # Kept as a plain str (not List[str]) so pydantic-settings does NOT try to
+    # JSON-decode the env value; use the ``cors_origins`` property to get a list.
+    BACKEND_CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000"
 
     # --- Business rules --------------------------------------------------
     LOW_STOCK_THRESHOLD: int = 10
@@ -46,13 +44,13 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    @field_validator("BACKEND_CORS_ORIGINS", mode="before")
-    @classmethod
-    def _assemble_cors_origins(cls, value):
-        """Allow CORS origins to be supplied as a comma-separated string."""
-        if isinstance(value, str) and not value.startswith("["):
-            return [origin.strip() for origin in value.split(",") if origin.strip()]
-        return value
+    @property
+    def cors_origins(self) -> List[str]:
+        """Return the CORS origins as a list (split on commas)."""
+        raw = self.BACKEND_CORS_ORIGINS.strip()
+        if raw == "*":
+            return ["*"]
+        return [origin.strip() for origin in raw.split(",") if origin.strip()]
 
     @field_validator("DATABASE_URL", mode="before")
     @classmethod
