@@ -6,7 +6,7 @@ export default function StatCard({ label, value, icon, accent = "brand" }) {
     sky: "bg-sky-500/15 text-sky-500",
   };
   return (
-    <div className="card p-5 flex items-center gap-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg cursor-pointer">
+    <div className="card p-5 flex items-center gap-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg">
       <div className={`h-12 w-12 rounded-xl flex items-center justify-center text-2xl ${accents[accent]}`}>
         {icon}
       </div>

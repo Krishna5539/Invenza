@@ -2,9 +2,16 @@ import { useEffect } from "react";
 
 export default function Modal({ open, title, onClose, children, maxWidth = "max-w-lg" }) {
   useEffect(() => {
+    if (!open) return undefined;
     const onKey = (e) => e.key === "Escape" && onClose?.();
-    if (open) document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey);
+    // Lock background scroll while the modal is open, restore on close/unmount.
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [open, onClose]);
 
   if (!open) return null;
