@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* ---------------- Theme tokens ---------------- */
+/* Dark is the default theme. */
+:root {
+  --surface: #0a0d12;
+  --panel: #141a22;
+  --panel-2: #0f141b;
+  --elevate: #1a212b;
+  --elevate-2: #222b38;
+  --line: #283040;
+  --content: #f8fafc;
+  --muted: #94a3b8;
+  --faint: #64748b;
+  --accent: #3ddc84;
+  --warn: #fbbf24;
+  --danger: #f87171;
+}
+
+/* Light theme — applied when <html class="light">. */
+html.light {
+  --surface: #eef1f6;
+  --panel: #ffffff;
+  --panel-2: #f4f7fb;
+  --elevate: #e8edf4;
+  --elevate-2: #dde4ee;
+  --line: #d7dee9;
+  --content: #0f172a;
+  --muted: #475569;
+  --faint: #94a3b8;
+  --accent: #15803d;
+  --warn: #b45309;
+  --danger: #dc2626;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  background-color: var(--surface);
+  color: var(--content);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Native select dropdowns follow the theme where supported. */
+select.input option {
+  background-color: var(--panel-2);
+  color: var(--content);
+}
+
+/* Theme-aware scrollbars. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-brand-ink font-semibold hover:bg-brand-400 focus:ring-brand-500;
+  }
+  .btn-secondary {
+    @apply btn bg-night-800 text-content border border-night-border hover:bg-night-700 focus:ring-night-border;
+  }
+  .btn-danger {
+    @apply btn bg-red-500 text-white hover:bg-red-600 focus:ring-red-400;
+  }
+  .input {
+    @apply w-full rounded-lg border border-night-border bg-night-900 px-3 py-2 text-sm text-content placeholder-faint shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500;
+  }
+  .label {
+    @apply block text-sm font-medium text-content mb-1;
+  }
+  .card {
+    @apply bg-night-850 rounded-2xl border border-night-border;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  /* Top-nav pill links. */
+  .nav-pill {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-muted transition hover:text-content hover:bg-night-800;
+  }
+  .nav-pill-active {
+    @apply bg-night-800 text-content ring-1 ring-night-border;
+  }
+  /* Segmented filter chip in the products sidebar. */
+  .chip {
+    @apply flex items-center justify-between gap-2 rounded-lg border border-night-border bg-night-900 px-3 py-2 text-sm text-muted transition hover:border-slate-500;
+  }
+  .chip-active {
+    @apply border-brand-500 text-content ring-1 ring-brand-500/40 bg-brand-500/10;
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "Invenza API",
+    "description": "Complete API collection for the Invenza backend (FastAPI).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "api", "value": "{{base_url}}/api" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Root",
+          "request": { "method": "GET", "url": "{{base_url}}/" }
+        },
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{base_url}}/health" }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{api}}/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Wireless Mouse\",\n  \"sku\": \"SKU-MOUSE-001\",\n  \"price\": 24.99,\n  \"stock_quantity\": 150\n}"
+            }
+          }
+        },
+        {
+          "name": "List Products",
+          "request": { "method": "GET", "url": "{{api}}/products?search=" }
+        },
+        {
+          "name": "Get Product",
+          "request": { "method": "GET", "url": "{{api}}/products/1" }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{api}}/products/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 19.99,\n  \"stock_quantity\": 120\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": { "method": "DELETE", "url": "{{api}}/products/1" }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{api}}/customers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Jane Doe\",\n  \"email\": \"jane.doe@example.com\",\n  \"phone\": \"+1-202-555-0173\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Customers",
+          "request": { "method": "GET", "url": "{{api}}/customers" }
+        },
+        {
+          "name": "Get Customer",
+          "request": { "method": "GET", "url": "{{api}}/customers/1" }
+        },
+        {
+          "name": "Delete Customer",
+          "request": { "method": "DELETE", "url": "{{api}}/customers/1" }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{api}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"items\": [\n    { \"product_id\": 1, \"quantity\": 2 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "List Orders",
+          "request": { "method": "GET", "url": "{{api}}/orders" }
+        },
+        {
+          "name": "Get Order",
+          "request": { "method": "GET", "url": "{{api}}/orders/1" }
+        },
+        {
+          "name": "Delete Order",
+          "request": { "method": "DELETE", "url": "{{api}}/orders/1" }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard Summary",
+          "request": { "method": "GET", "url": "{{api}}/dashboard" }
+        }
+      ]
+    }
+  ]
+}
