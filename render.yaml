@@ -24,4 +24,5 @@ databases:
   - name: invenza-postgres
     plan: free
     databaseName: inventory_db
-    user: postgres
+    # No "user:" — Render auto-generates a valid username ("postgres" is reserved).
+    # DATABASE_URL above uses connectionString, which includes the generated user.
